@@ -1,4 +1,4 @@
-# CROSSHAIR FREE FIRE
+# RUMPIN (by ApinBackEra)
 
 Aplikasi Android native (Kotlin + Jetpack Compose) yang menampilkan crosshair tambahan sebagai overlay layar.
 Aplikasi hanya menggambar sebuah View di atas layar lewat `WindowManager` (`TYPE_APPLICATION_OVERLAY`).
@@ -35,7 +35,7 @@ Tidak ada Accessibility Service, tidak membaca/memodifikasi proses atau memori g
 
 ## Instalasi & mengaktifkan izin
 1. Salin APK ke HP, buka, izinkan "Install dari sumber ini" jika diminta, lalu install.
-2. Buka aplikasi → di kartu **Status Izin Android**, tekan **Aktifkan** pada "Tampil di atas aplikasi lain" → nyalakan toggle untuk CROSSHAIR FREE FIRE → kembali.
+2. Buka aplikasi → di kartu **Status Izin Android**, tekan **Aktifkan** pada "Tampil di atas aplikasi lain" → nyalakan toggle untuk RUMPIN → kembali.
 3. Izinkan notifikasi (Android 13+).
 4. (Opsional, disarankan) Tekan **Buka** pada "Pengecualian hemat baterai" lalu pilih "Tanpa batasan".
    Di Xiaomi/Oppo/Vivo/Realme: aktifkan juga **Autostart / Jalankan di latar belakang** dan kunci aplikasi di Recent Apps.

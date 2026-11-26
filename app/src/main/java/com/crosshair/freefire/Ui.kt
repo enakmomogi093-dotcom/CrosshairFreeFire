@@ -20,18 +20,18 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlin.math.roundToInt
 
-val Bg = Color(0xFF0A0B10)
-val CardBg = Color(0xFF14161F)
-val Card2 = Color(0xFF1C1F2B)
-val NeonGreen = Color(0xFF39FF14)
-val NeonCyan = Color(0xFF00E5FF)
+val Bg = Color(0xFF050A18)
+val CardBg = Color(0xFF0C1530)
+val Card2 = Color(0xFF14224A)
+val NeonBlue = Color(0xFF00B3FF)
+val NeonCyan = Color(0xFF00F0FF)
 val NeonPink = Color(0xFFFF2E93)
 
 @Composable
 fun CrosshairTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
-            primary = NeonGreen, onPrimary = Color.Black,
+            primary = NeonBlue, onPrimary = Color.Black,
             secondary = NeonCyan, tertiary = NeonPink,
             background = Bg, surface = CardBg, surfaceVariant = Card2,
             onBackground = Color.White, onSurface = Color.White
@@ -68,7 +68,7 @@ fun GameBackdrop(modifier: Modifier = Modifier, content: @Composable BoxScope.()
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
-            .background(Brush.verticalGradient(listOf(Color(0xFF1B2A33), Color(0xFF0B1116))))
+            .background(Brush.verticalGradient(listOf(Color(0xFF10265A), Color(0xFF050A18))))
             .drawBehind {
                 val step = 28.dp.toPx()
                 val line = Color.White.copy(alpha = 0.05f)
@@ -93,7 +93,7 @@ fun CrosshairPreview(s: CrosshairSettings, modifier: Modifier = Modifier, fit: B
 
 @Composable
 fun StatusChip(active: Boolean, activeText: String = "Aktif", inactiveText: String = "Belum Aktif") {
-    val c = if (active) NeonGreen else NeonPink
+    val c = if (active) NeonBlue else NeonPink
     Text(
         if (active) activeText else inactiveText,
         color = c, fontSize = 12.sp, fontWeight = FontWeight.Bold,
@@ -118,9 +118,17 @@ fun SliderRow(
             value = value.coerceIn(range.start, range.endInclusive),
             onValueChange = onChange, valueRange = range,
             colors = SliderDefaults.colors(
-                thumbColor = NeonGreen, activeTrackColor = NeonGreen,
+                thumbColor = NeonBlue, activeTrackColor = NeonBlue,
                 inactiveTrackColor = Color.White.copy(alpha = 0.12f)
             )
         )
+    }
+}
+
+@Composable
+fun CreditFooter() {
+    Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text("RUMPIN", color = NeonBlue, fontWeight = FontWeight.Black, fontSize = 16.sp, letterSpacing = 4.sp)
+        Text("Developed by ApinBackEra", color = Color.White.copy(alpha = 0.5f), fontSize = 12.sp)
     }
 }

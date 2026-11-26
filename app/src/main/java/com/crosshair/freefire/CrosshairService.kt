@@ -132,7 +132,7 @@ class CrosshairService : Service() {
     private fun createChannel() {
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Crosshair Overlay", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL, "RUMPIN Overlay", NotificationManager.IMPORTANCE_LOW)
         )
     }
 
@@ -150,7 +150,7 @@ class CrosshairService : Service() {
         )
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Crosshair aktif")
+            .setContentTitle("RUMPIN aktif")
             .setContentText("Ketuk untuk membuka aplikasi")
             .setContentIntent(open)
             .setOngoing(true)

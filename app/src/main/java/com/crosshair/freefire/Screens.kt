@@ -49,13 +49,13 @@ fun DashboardScreen(
     ) {
         Column {
             Text(
-                "CROSSHAIR",
+                "RUMPIN",
                 style = TextStyle(
-                    brush = Brush.horizontalGradient(listOf(NeonGreen, NeonCyan)),
+                    brush = Brush.horizontalGradient(listOf(NeonBlue, NeonCyan)),
                     fontSize = 36.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp
                 )
             )
-            Text("FREE FIRE  •  OVERLAY", color = Color.White.copy(alpha = 0.6f), fontSize = 12.sp, letterSpacing = 4.sp)
+            Text("CROSSHAIR OVERLAY  •  by ApinBackEra", color = NeonCyan.copy(alpha = 0.8f), fontSize = 12.sp, letterSpacing = 2.sp)
         }
 
         NeonCard(accent = NeonCyan) {
@@ -108,13 +108,13 @@ fun DashboardScreen(
                 perms.battery, "Buka", onBattery, activeText = "Aktif", inactiveText = "Disarankan"
             )
         }
-        Spacer(Modifier.height(8.dp))
+        CreditFooter()
     }
 }
 
 @Composable
 private fun StartStopButton(running: Boolean, onClick: () -> Unit) {
-    val color by animateColorAsState(if (running) NeonPink else NeonGreen, label = "btn")
+    val color by animateColorAsState(if (running) NeonPink else NeonBlue, label = "btn")
     val inf = rememberInfiniteTransition(label = "pulse")
     val pulse by inf.animateFloat(0.3f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "p")
     val shape = RoundedCornerShape(18.dp)
@@ -179,7 +179,7 @@ fun PickScreen() {
 
 @Composable
 private fun StyleTile(st: CrosshairStyle, selected: Boolean, color: Int, onClick: () -> Unit) {
-    val border by animateColorAsState(if (selected) NeonGreen else Color.White.copy(alpha = 0.08f), label = "tile")
+    val border by animateColorAsState(if (selected) NeonBlue else Color.White.copy(alpha = 0.08f), label = "tile")
     val shape = RoundedCornerShape(16.dp)
     Column(
         Modifier.clip(shape).background(CardBg)
@@ -191,7 +191,7 @@ private fun StyleTile(st: CrosshairStyle, selected: Boolean, color: Int, onClick
             CrosshairPreview(CrosshairSettings(style = st, color = color), Modifier.fillMaxSize(), fit = true)
         }
         Spacer(Modifier.height(6.dp))
-        Text(st.label, fontSize = 12.sp, color = if (selected) NeonGreen else Color.White.copy(alpha = 0.8f), fontWeight = FontWeight.SemiBold)
+        Text(st.label, fontSize = 12.sp, color = if (selected) NeonBlue else Color.White.copy(alpha = 0.8f), fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -216,8 +216,8 @@ fun SettingsScreen(running: Boolean, drag: Boolean, onDrag: () -> Unit) {
 
         GameBackdrop(Modifier.fillMaxWidth().height(130.dp)) { CrosshairPreview(s, Modifier.fillMaxSize()) }
 
-        NeonCard(accent = NeonGreen) {
-            SectionTitle("Warna", NeonGreen)
+        NeonCard(accent = NeonBlue) {
+            SectionTitle("Warna", NeonBlue)
             Spacer(Modifier.height(10.dp))
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 swatches.forEach { c ->
@@ -248,7 +248,7 @@ fun SettingsScreen(running: Boolean, drag: Boolean, onDrag: () -> Unit) {
                 }
                 Switch(
                     checked = s.outline, onCheckedChange = { c -> up { it.copy(outline = c) } },
-                    colors = SwitchDefaults.colors(checkedThumbColor = Color.Black, checkedTrackColor = NeonGreen)
+                    colors = SwitchDefaults.colors(checkedThumbColor = Color.Black, checkedTrackColor = NeonBlue)
                 )
             }
         }

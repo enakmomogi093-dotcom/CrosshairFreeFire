@@ -137,7 +137,7 @@ fun AppRoot() {
             },
             confirmButton = {
                 TextButton(onClick = { showDialog = false; openOverlaySettings(ctx) }) {
-                    Text("Buka Pengaturan", color = NeonGreen)
+                    Text("Buka Pengaturan", color = NeonBlue)
                 }
             },
             dismissButton = { TextButton(onClick = { showDialog = false }) { Text("Batal") } }
@@ -154,7 +154,7 @@ fun AppRoot() {
                         selected = tab == i, onClick = { tab = i },
                         icon = { Text(icon) }, label = { Text(label) },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = NeonGreen, selectedTextColor = NeonGreen,
+                            selectedIconColor = NeonBlue, selectedTextColor = NeonBlue,
                             indicatorColor = Card2,
                             unselectedIconColor = Color.White.copy(alpha = 0.6f),
                             unselectedTextColor = Color.White.copy(alpha = 0.6f)

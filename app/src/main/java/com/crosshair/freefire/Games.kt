@@ -136,14 +136,15 @@ fun GameScreen(running: Boolean, onPlay: (String) -> Unit) {
             val shape = RoundedCornerShape(20.dp)
             Column(
                 Modifier.fillMaxWidth().height(190.dp).clip(shape).background(CardBg)
-                    .border(1.dp, NeonGreen.copy(alpha = 0.4f), shape)
+                    .border(1.dp, NeonBlue.copy(alpha = 0.4f), shape)
                     .clickable { showAdd = true },
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
             ) {
-                Text("+", color = NeonGreen, fontSize = 44.sp, fontWeight = FontWeight.Black)
-                Text("Tambah Game", color = NeonGreen, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("+", color = NeonBlue, fontSize = 44.sp, fontWeight = FontWeight.Black)
+                Text("Tambah Game", color = NeonBlue, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             }
         }
+        item(span = { GridItemSpan(maxLineSpan) }) { CreditFooter() }
     }
 
     if (showAdd) AddGameDialog(onDismiss = { showAdd = false }, existing = games)
@@ -169,7 +170,7 @@ fun GameScreen(running: Boolean, onPlay: (String) -> Unit) {
 private fun GameCard(pkg: String, selected: Boolean, onSelect: () -> Unit, onPlay: () -> Unit, onLong: () -> Unit) {
     val ctx = LocalContext.current
     val label = remember(pkg) { appLabel(ctx, pkg) }
-    val border by animateColorAsState(if (selected) NeonGreen else Color.White.copy(alpha = 0.08f), label = "game")
+    val border by animateColorAsState(if (selected) NeonBlue else Color.White.copy(alpha = 0.08f), label = "game")
     val shape = RoundedCornerShape(20.dp)
     Column(
         Modifier.fillMaxWidth().clip(shape).background(CardBg)
@@ -183,11 +184,11 @@ private fun GameCard(pkg: String, selected: Boolean, onSelect: () -> Unit, onPla
         Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         Text(
             if (selected) "Profil aktif" else "Ketuk untuk pilih", fontSize = 11.sp,
-            color = if (selected) NeonGreen else Color.White.copy(alpha = 0.5f)
+            color = if (selected) NeonBlue else Color.White.copy(alpha = 0.5f)
         )
         Spacer(Modifier.height(10.dp))
         Box(
-            Modifier.fillMaxWidth().height(38.dp).clip(RoundedCornerShape(12.dp)).background(NeonGreen).clickable(onClick = onPlay),
+            Modifier.fillMaxWidth().height(38.dp).clip(RoundedCornerShape(12.dp)).background(NeonBlue).clickable(onClick = onPlay),
             contentAlignment = Alignment.Center
         ) { Text("MAIN + CROSSHAIR", color = Color.Black, fontWeight = FontWeight.Black, fontSize = 11.sp) }
     }
@@ -225,7 +226,7 @@ private fun AddGameDialog(onDismiss: () -> Unit, existing: List<String>) {
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(a.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                if (a.pkg in existing) Text("Sudah di daftar", fontSize = 11.sp, color = NeonGreen)
+                                if (a.pkg in existing) Text("Sudah di daftar", fontSize = 11.sp, color = NeonBlue)
                             }
                         }
                     }
