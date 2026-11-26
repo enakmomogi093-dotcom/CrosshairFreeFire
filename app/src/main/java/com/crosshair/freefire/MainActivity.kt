@@ -65,6 +65,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
         SettingsStore.init(applicationContext)
+        GameStore.init(applicationContext)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(AColor.TRANSPARENT)
@@ -101,6 +102,22 @@ fun AppRoot() {
             ContextCompat.startForegroundService(ctx, serviceIntent)
         }
     }
+    val onPlay: (String) -> Unit = { pkg ->
+        SettingsStore.switchProfile(pkg)
+        if (!perms.overlay) {
+            showDialog = true
+        } else {
+            if (!running) {
+                if (Build.VERSION.SDK_INT >= 33 && !perms.notif) {
+                    notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+                ContextCompat.startForegroundService(ctx, serviceIntent)
+            }
+            val launch = ctx.packageManager.getLaunchIntentForPackage(pkg)
+            if (launch != null) ctx.startActivity(launch)
+            else Toast.makeText(ctx, "Game tidak bisa dibuka", Toast.LENGTH_SHORT).show()
+        }
+    }
     val onDrag: () -> Unit = { OverlayState.dragMode.value = !OverlayState.dragMode.value }
     val onNotif: () -> Unit = {
         if (Build.VERSION.SDK_INT >= 33) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -127,7 +144,7 @@ fun AppRoot() {
         )
     }
 
-    val tabs = listOf("Dashboard" to "◎", "Crosshair" to "✛", "Atur" to "⚙")
+    val tabs = listOf("Game" to "▶", "Beranda" to "◎", "Crosshair" to "✛", "Atur" to "⚙")
     Scaffold(
         containerColor = Bg,
         bottomBar = {
@@ -158,12 +175,13 @@ fun AppRoot() {
             label = "tabs"
         ) { t ->
             when (t) {
-                0 -> DashboardScreen(
+                0 -> GameScreen(running, onPlay)
+                1 -> DashboardScreen(
                     perms, running, drag, onToggle, onDrag,
                     onOverlay = { openOverlaySettings(ctx) }, onNotif = onNotif,
                     onBattery = { openBatterySettings(ctx) }
                 )
-                1 -> PickScreen()
+                2 -> PickScreen()
                 else -> SettingsScreen(running, drag, onDrag)
             }
         }

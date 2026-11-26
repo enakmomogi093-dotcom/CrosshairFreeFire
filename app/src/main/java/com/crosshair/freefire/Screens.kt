@@ -166,6 +166,7 @@ fun PickScreen() {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("PILIH CROSSHAIR", fontSize = 22.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
+                ProfileChip()
                 GameBackdrop(Modifier.fillMaxWidth().height(120.dp)) { CrosshairPreview(s, Modifier.fillMaxSize()) }
                 Spacer(Modifier.height(2.dp))
             }
@@ -211,6 +212,7 @@ fun SettingsScreen(running: Boolean, drag: Boolean, onDrag: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text("PENGATURAN", fontSize = 22.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
+        ProfileChip()
 
         GameBackdrop(Modifier.fillMaxWidth().height(130.dp)) { CrosshairPreview(s, Modifier.fillMaxSize()) }
 

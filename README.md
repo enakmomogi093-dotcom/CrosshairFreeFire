@@ -5,6 +5,9 @@ Aplikasi hanya menggambar sebuah View di atas layar lewat `WindowManager` (`TYPE
 Tidak ada Accessibility Service, tidak membaca/memodifikasi proses atau memori game, tidak ada injeksi.
 
 ## Fitur
+- **Menu Pilih Game**: daftar game terpasang (Free Fire, FF MAX, MLBB, Roblox, PUBG, COD, Minecraft, Genshin terdeteksi otomatis), tombol **Tambah Game** untuk app lain, tahan kartu untuk menghapus
+- **Profil crosshair per game**: bentuk, warna, ukuran, posisi disimpan terpisah untuk tiap game
+- Tombol **MAIN + CROSSHAIR**: membuka game dan mengaktifkan overlay sekaligus
 - 12 bentuk crosshair, 10 warna preset + hue slider
 - Ukuran, ketebalan, transparansi, outline gelap
 - Posisi: slider X/Y, tombol panah, atau **seret langsung di layar** (Mode Atur Posisi) + **cubit 2 jari** untuk ukuran

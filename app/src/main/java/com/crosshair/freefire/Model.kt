@@ -38,19 +38,50 @@ object OverlayState {
     val dragMode = MutableStateFlow(false)
 }
 
-/** Penyimpanan pengaturan + StateFlow agar overlay & UI selalu sinkron (live). */
+/** Pengaturan crosshair per profil (profil "default" atau nama package game). */
 object SettingsStore {
+    const val DEFAULT_PROFILE = "default"
+    private var app: Context? = null
     private var prefs: SharedPreferences? = null
     private val _state = MutableStateFlow(CrosshairSettings())
     val state: StateFlow<CrosshairSettings> = _state
+    private val _profile = MutableStateFlow(DEFAULT_PROFILE)
+    val profile: StateFlow<String> = _profile
 
     fun init(context: Context) {
-        if (prefs != null) return
-        val p = context.getSharedPreferences("crosshair", Context.MODE_PRIVATE)
+        if (app != null) return
+        val a = context.applicationContext
+        app = a
+        val key = a.getSharedPreferences("meta", Context.MODE_PRIVATE)
+            .getString("profile", DEFAULT_PROFILE) ?: DEFAULT_PROFILE
+        load(key)
+    }
+
+    fun switchProfile(key: String) {
+        val a = app ?: return
+        a.getSharedPreferences("meta", Context.MODE_PRIVATE).edit().putString("profile", key).apply()
+        load(key)
+    }
+
+    private fun prefsName(key: String) = if (key == DEFAULT_PROFILE) "crosshair" else "crosshair_$key"
+
+    private fun load(key: String) {
+        val a = app ?: return
+        val p = a.getSharedPreferences(prefsName(key), Context.MODE_PRIVATE)
         prefs = p
+        _profile.value = key
+        if (p.contains("style")) {
+            _state.value = read(p)
+        } else {
+            // profil baru: mulai dari tampilan yang sedang dipakai
+            save(p, _state.value)
+        }
+    }
+
+    private fun read(p: SharedPreferences): CrosshairSettings {
         val d = CrosshairSettings()
         val styleName = p.getString("style", d.style.name)
-        _state.value = CrosshairSettings(
+        return CrosshairSettings(
             style = CrosshairStyle.entries.firstOrNull { it.name == styleName } ?: d.style,
             color = p.getInt("color", d.color),
             sizeDp = p.getFloat("size", d.sizeDp),
@@ -62,10 +93,8 @@ object SettingsStore {
         )
     }
 
-    fun update(transform: (CrosshairSettings) -> CrosshairSettings) {
-        _state.update(transform)
-        val s = _state.value
-        val e = prefs?.edit() ?: return
+    private fun save(p: SharedPreferences, s: CrosshairSettings) {
+        val e = p.edit()
         e.putString("style", s.style.name)
         e.putInt("color", s.color)
         e.putFloat("size", s.sizeDp)
@@ -77,5 +106,49 @@ object SettingsStore {
         e.apply()
     }
 
+    fun update(transform: (CrosshairSettings) -> CrosshairSettings) {
+        _state.update(transform)
+        prefs?.let { save(it, _state.value) }
+    }
+
     fun reset() = update { CrosshairSettings() }
+}
+
+/** Daftar game yang tampil di menu Pilih Game. */
+object GameStore {
+    val KNOWN = listOf(
+        "com.dts.freefireth", "com.dts.freefiremax", "com.mobile.legends", "com.roblox.client",
+        "com.tencent.ig", "com.activision.callofduty.shooter", "com.mojang.minecraftpe",
+        "com.miHoYo.GenshinImpact"
+    )
+    private var prefs: SharedPreferences? = null
+    private val _games = MutableStateFlow<List<String>>(emptyList())
+    val games: StateFlow<List<String>> = _games
+
+    fun init(ctx: Context) {
+        if (prefs != null) return
+        val p = ctx.getSharedPreferences("games", Context.MODE_PRIVATE)
+        prefs = p
+        var list = (p.getString("list", "") ?: "").split(",").filter { it.isNotBlank() }
+        if (!p.getBoolean("seeded", false)) {
+            val pm = ctx.packageManager
+            val found = KNOWN.filter {
+                try { pm.getPackageInfo(it, 0); true } catch (e: Exception) { false }
+            }
+            list = (list + found).distinct()
+            p.edit().putBoolean("seeded", true).putString("list", list.joinToString(",")).apply()
+        }
+        _games.value = list
+    }
+
+    fun add(pkg: String) {
+        if (pkg in _games.value) return
+        _games.value = _games.value + pkg
+        prefs?.edit()?.putString("list", _games.value.joinToString(","))?.apply()
+    }
+
+    fun remove(pkg: String) {
+        _games.value = _games.value - pkg
+        prefs?.edit()?.putString("list", _games.value.joinToString(","))?.apply()
+    }
 }
